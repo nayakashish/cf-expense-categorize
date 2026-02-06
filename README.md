@@ -1,4 +1,6 @@
-# Expense Categorizer API - Usage Guide
+# Expense Categorizer API
+
+A Cloudflare Worker that exposes a small API to list expense categories and uses Cloudflare AI to categorize expenses by merchant name (and optional amount) with API key protection.
 
 ## Setup
 
@@ -78,6 +80,7 @@ curl -X POST https://cf-expense-categorize.YOUR-SUBDOMAIN.workers.dev/categorize
   "confidence": "high"
 }
 ```
+Note: confidence is currently hard-coded. This is a TODO point.
 
 ---
 
@@ -226,9 +229,10 @@ Status: 400
 
 ---
 
-## Tips
+## Other Notes
 
 - The `amount` parameter is optional but can help with categorization
 - Categories are case-sensitive and match exactly as listed
 - If the AI is unsure, it defaults to "Other"
 - The API uses Cloudflare's Workers AI (Llama 3.1) for intelligent categorization
+- API KEY is stored in Cloudflare's Secrets
